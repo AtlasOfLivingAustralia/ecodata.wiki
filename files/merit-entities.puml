@@ -1,5 +1,6 @@
 @startuml
 
+title Ecodata Entity Classes - MERIT perspective
 
 class UserPermission {
     String entityId
