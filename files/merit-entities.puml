@@ -1,0 +1,114 @@
+@startuml
+
+
+class UserPermission {
+    String entityId
+    String entityType
+    String userId
+    String role
+}
+
+class Document {
+    String name
+    String fileName
+    String filePath
+    boolean isPublic
+    String declarationText
+    String type
+    String contentType
+}
+
+
+class Project {
+    String grantId
+    String externalId
+    String name
+    String description
+    Date startDate
+    Date endDate
+    JSON projectPlan
+    JSON blog
+}
+
+class Report {
+    Date fromDate
+    Date toDate
+    String approvalStatus
+    String name
+    String description
+}
+class Activity {
+    Date plannedStartDate
+    Date plannedEndDate
+    Date startDate
+    Date endDate
+    String type
+    String description
+}
+class Site {
+    String name
+    String description
+    String type
+    JSON extent
+}
+class POI {
+    String description
+    String type
+    Number latitude
+    Number longitude
+    Number bearing
+}
+class Output {
+    String type
+    JSON data
+}
+class Record {
+    String scientificName
+    String occuranceCount
+    Decimal decimalLatitude
+    Decimal decimalLongitiude
+    Date eventDate
+}
+
+class Organisation {
+    String name
+    String description
+}
+
+
+class Program {
+    String name
+    JSON assets
+    JSON outcomes
+    JSON priorities
+}
+
+Organisation "*" -- "2" Project :service provider / grantee
+Project - Site
+Project "1" --> "*" Activity
+Report "*" <- "1" Project
+Report "*" --o "1" Activity
+Activity "1" *-- "*" Output
+Output -> OutputMetaData :described by
+Activity -> Site :undertaken at
+
+Program "*" o-- "1" Program :parentProgram
+Project "*" -> "1" Program
+Site "1" -* "*" POI
+
+Record -> Activity
+Record -> Project
+
+ActivityMetaData <- Activity :describedBy
+
+note top of Record : Records are generated\nfrom Activity, Output\n and Project data\nfrom Darwin Core Markup\nin the OutputMetaData
+note top of UserPermission : Permissions are applied\nto Organisations, Programs \nand Projects.  \nAccess to other entities is\ncontrolled via their\nrelationship with a Project
+note top of Document : Documents have relationships\nwith most of the entities illustrated.\nThe relationships have been omitted for diagram clarity.
+note bottom of Program : MERIT only currently supports\none level of Program nesting\n(Program->Sub-program)
+note right of OutputMetaData : Describes the data types\nand layout of an Output
+
+'These relationships are for formatting reasons only
+Document -[hidden]> Organisation
+UserPermission -[hidden]> Document
+
+@enduml
