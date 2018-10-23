@@ -1,0 +1,68 @@
+@startuml
+title ecodata dependencies
+
+node "ecodata server" as ecodataserver {
+ artifact ecodata <<grails>> {
+    component elasticsearch
+ }
+
+ database "ecodata data store" <<mongodb>> as ecodatadb
+ file "attached documents" <<filesystem>> as docs
+ file "elasticsearch index" <<filesystem>> as elasticsearchindex
+ ecodata --> ecodatadb
+ ecodata --> docs
+ elasticsearch --> elasticsearchindex
+ note right of elasticsearch :Entities are indexed using\nelasticsearch to facilitate ad-hoc\nand facet based searches
+}
+
+node "Collectory" as collectory
+
+node "ALA auth server" as authserver {
+
+    artifact CAS <<j2ee>> as cas
+    artifact "User details" <<grails>> as userdetails
+    artifact "API key service" <<grails>> as apikey
+
+    database "ALA user data" <<mysql>> as users
+    database "CAS tickets" <<mongodb>> as castickets
+    database "API key data" <<mysql>> as apidb
+
+    cas --> castickets
+    cas --> users
+    apikey --> apidb
+
+    userdetails --> users
+}
+
+node "ALA spatial server" as spatialserver {
+    artifact geoserver
+    artifact "spatial service" <<grails>> as spatialservice
+    database "spatial data" <<postgres>> as spatialdb
+
+    geoserver --> spatialdb
+    spatialservice --> spatialdb
+}
+
+node "SMTP server" as smtp {
+}
+
+node "ALA Image server" as imageserver
+node "ALA BioCache Management" as biocache
+node BioCollect
+node MERIT
+
+biocache --> ecodata : <<JSON/HTTPS>>\nImport DwC datasets into ALA
+MERIT -down-> ecodata : JSON/HTTPS
+BioCollect --> ecodata : JSON/HTTPS
+
+ecodata -up-> smtp :<<SMTP>>\nAlerts
+ecodata -up-> imageserver :<<JSON/HTTPS>>\nSave species images
+ecodata -up-> collectory : <<JSON/HTTPS>\nCreate/update institutions\nand data resources
+
+ecodata -down-> spatialservice :<<JSON/HTTPS>>\nMetadata for sites (e.g. State/Electorate)
+ecodata -> apikey :<<JSON/HTTPS>>\nValidates client API keys
+
+
+ecodataserver -[hidden]-> authserver
+ecodataserver -[hidden]-> spatialserver
+@enduml
