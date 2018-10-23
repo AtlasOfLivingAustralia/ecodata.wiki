@@ -1,7 +1,7 @@
 The illustration below is a logical view of the subset of the ecodata schema that is used by the BioCollect application.
 Entities exclusive to BioCollect are not illustrated here.
 
-![BioCollect Schema](http://www.plantuml.com/plantuml/png/5Sqnie9G30NG_gz25o3fhQ1tnZN4zm9a3859RcJx-gjJdZ71WThixwhUhBfKs6K5ZhmJ1P_3ebZhLIdHTeSuXhPlTEfRQO9nFkU7VjINgHB1fapIzivWcjKaQPDGtCIXKCdX-Bz6yVxp2m00)
+![BioCollect Schema](http://www.plantuml.com/plantuml/png/5Sqn4e9030NGtbFe0IIz5VJEU8QG3P0nx3AR7xc-MhtoZG7koDqlDwlYMJIxNpVWY0THvtDO3LlE6TgbLMZ586sdqzv64vpZjJpjOtMTCj3PZKcb5GRJOgv1ipLfxYguQuN1D8RZ7uvQoyyl)
 
 
 | Entity | Description |
