@@ -3,16 +3,35 @@ title ecodata dependencies
 
 node "ecodata server" as ecodataserver {
  artifact ecodata <<grails>> {
+
     component elasticsearch
+    component "CRUD services" as crud
+    component "Bulk data services" as bulkdata
+    component "Spatial services" as spatial
+    component "Search services" as search
+    component "Occurrence data services" as ala
+    component "Administration services" as admin
+    component "Security services" as security
+
+    search -[hidden]- crud
+    search -[hidden]- bulkdata
  }
+
 
  database "ecodata data store" <<mongodb>> as ecodatadb
  file "attached documents" <<filesystem>> as docs
  file "elasticsearch index" <<filesystem>> as elasticsearchindex
- ecodata --> ecodatadb
- ecodata --> docs
+
  elasticsearch --> elasticsearchindex
  note right of elasticsearch :Entities are indexed using\nelasticsearch to facilitate ad-hoc\nand facet based searches
+ search --> elasticsearch
+ crud --> ecodatadb
+ crud --> docs
+ bulkdata --> ecodatadb
+
+ ecodata -[hidden]-> ecodatadb
+ elasticsearch -[hidden]- elasticsearchindex
+
 }
 
 node "Collectory" as collectory
@@ -51,18 +70,18 @@ node "ALA BioCache Management" as biocache
 node BioCollect
 node MERIT
 
-biocache --> ecodata : <<JSON/HTTPS>>\nImport DwC datasets into ALA
+biocache --> ala : <<JSON/HTTPS>>\nImport DwC datasets into ALA
 MERIT -down-> ecodata : JSON/HTTPS
 BioCollect --> ecodata : JSON/HTTPS
 
-ecodata -up-> smtp :<<SMTP>>\nAlerts
+admin -up-> smtp :<<SMTP>>\nAlerts
 ecodata -up-> imageserver :<<JSON/HTTPS>>\nSave species images
-ecodata -up-> collectory : <<JSON/HTTPS>\nCreate/update institutions\nand data resources
+ala -up-> collectory : <<JSON/HTTPS>\nCreate/update institutions\nand data resources
 
-ecodata -down-> spatialservice :<<JSON/HTTPS>>\nMetadata for sites (e.g. State/Electorate)
-ecodata -> apikey :<<JSON/HTTPS>>\nValidates client API keys
-
+spatial -down-> spatialservice :<<JSON/HTTPS>>\nMetadata for sites (e.g. State/Electorate)
+security -> apikey :<<JSON/HTTPS>>\nValidates client API keys
+security -> cas
 
 ecodataserver -[hidden]-> authserver
-ecodataserver -[hidden]-> spatialserver
+spatialserver -[hidden]- ecodataserver
 @enduml
