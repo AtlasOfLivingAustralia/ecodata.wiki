@@ -18,3 +18,4 @@ Entities exclusive to BioCollect are not illustrated here.
 | Document | Documents are a mechanism to allow files to be attached to ecodata entities.  They can be informational, photo's or logos. |
 | UserPermission | The UserPermission entity is the mechanism ecodata uses to implement an access control list (ACL) for other entities.  Most permissions relate to Projects but Program and Organisations also have separate permissions |
 | Record | Records are optionally generated from Activity and Output data.  They are the mechanism via which ALA occurance data is produced for import into the ALA BioCache.  |
+| AuditMessage | All changes to data in ecodata will result an an AuditMessage being created and stored. |

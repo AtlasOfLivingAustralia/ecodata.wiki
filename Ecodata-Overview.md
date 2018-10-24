@@ -16,6 +16,7 @@ The table below provides a brief description of the component services provided 
 | Occurrence data services | Projects in ecodata can opt-in to allow species occurrence data to be exported to the ALA.  To support this ecodata interfaces with the ALA Collectory to define data sets and provides a routine to export occurrence data in Darwin Core format for import into the ALA BioCache |
 | Administration services | Ecodata exposes a web UI for administration functions.  These include caching, indexing and editing metadata |
 | Security services | Ecodata secures access to the API via use of an API key and IP address whitelist.  The Administration services are secured via CAS (see below) and the ALA_ADMIN role |
+| Audit services | Changes to any entities in ecodata will be detected and logged to the AuditMessage table.  This audit log can be search by clients |
 | ecodata data store | ecodata persists all data in a mongodb database | [mongodb](https://www.mongodb.com)|
 | attached documents | Documents attached to projects, including logo's and photo's are stored on the file system.  The ecodata data store references the file system path to allow the document to be retrieved | |
 | elasticsearch | An embedded instance of elasticsearch is used to support searching and faceting of data stored in the ecodata data store. |[elasticsearch](https://www.elastic.co/)|

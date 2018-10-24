@@ -12,6 +12,7 @@ node "ecodata server" as ecodataserver {
     component "Occurrence data services" as ala
     component "Administration services" as admin
     component "Security services" as security
+    component "Audit services" as audit
 
     search -[hidden]- crud
     search -[hidden]- bulkdata
@@ -28,6 +29,7 @@ node "ecodata server" as ecodataserver {
  crud --> ecodatadb
  crud --> docs
  bulkdata --> ecodatadb
+ audit --> ecodatadb
 
  ecodata -[hidden]-> ecodatadb
  elasticsearch -[hidden]- elasticsearchindex
