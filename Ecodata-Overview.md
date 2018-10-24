@@ -8,6 +8,7 @@ See the diagram below for an overview of ecodata components and dependencies.
 The table below provides a brief description of the component services provided by ecodata.
 
 | Component / Functional area | Description | 
+|---|---|
 | CRUD Services  | Ecodata exposes a JSON API to clients to perform CRUD operations on the domain entities.  |
 | Bulk data services | Ecodata supports the download of system information in zip files, Microsoft Excel spreadsheets and ESRI shapefiles |
 | Spatial services | Ecodata interfaces with the ALA spatial portal to add contextual information to site / geographic data, and unpack and convert shapefiles.  It also supports downloading site information in shapefile format  |
