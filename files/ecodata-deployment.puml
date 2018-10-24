@@ -82,6 +82,6 @@ spatial -down-> spatialservice :<<JSON/HTTPS>>\nMetadata for sites (e.g. State/E
 security -> apikey :<<JSON/HTTPS>>\nValidates client API keys
 security -> cas
 
-ecodataserver -[hidden]-> authserver
+ecodataserver -[hidden]---> authserver
 spatialserver -[hidden]--- ecodataserver
 @enduml
