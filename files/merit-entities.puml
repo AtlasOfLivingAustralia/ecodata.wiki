@@ -84,6 +84,15 @@ class Program {
     JSON priorities
 }
 
+class AuditMessage {
+    Date time
+    String entityId
+    String userId
+    String projectId
+    String eventType
+    JSON entity
+}
+
 Organisation "*" -- "2" Project :service provider / grantee
 Project - Site
 Project "1" --> "*" Activity
@@ -107,6 +116,7 @@ note top of UserPermission : Permissions are applied\nto Organisations, Programs
 note top of Document : Documents have relationships\nwith most of the entities illustrated.\nThe relationships have been omitted for diagram clarity.
 note bottom of Program : MERIT only currently supports\none level of Program nesting\n(Program->Sub-program)
 note right of OutputMetaData : Describes the data types\nand layout of an Output
+note bottom of AuditMessage : All changes to data will result\nin a new AuditMessage being\ncreated and stored
 
 'These relationships are for formatting reasons only
 Document -[hidden]> Organisation
