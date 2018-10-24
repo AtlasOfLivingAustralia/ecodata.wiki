@@ -83,5 +83,5 @@ security -> apikey :<<JSON/HTTPS>>\nValidates client API keys
 security -> cas
 
 ecodataserver -[hidden]-> authserver
-spatialserver -[hidden]- ecodataserver
+spatialserver -[hidden]--- ecodataserver
 @enduml
