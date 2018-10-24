@@ -2,8 +2,8 @@ Ecodata provides primarily data services for the [MERIT](https://github.com/Atla
 
 See [Overview](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/Ecodata-Overview) for an overview of the ecodata functions and depenencies.
 
-See [MERIT schema](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/MeritSchema) and 
-[BioCollect schema](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/BioCollectSchema) for an overview of the data.
+See [MERIT Shema](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/Merit-Schema) and 
+[BioCollect Schema](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/BioCollect-Schema) for an overview of the data.
 
-See [API](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/ApiAccess) for an overview of using the ecodata API.
+See [API Acess](https://github.com/AtlasOfLivingAustralia/ecodata/wiki/Api-Access) for an overview of using the ecodata API.
 
