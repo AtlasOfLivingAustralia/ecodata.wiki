@@ -1,5 +1,5 @@
 @startuml
-title ecodata dependencies
+title Ecodata Overview
 
 node "ecodata server" as ecodataserver {
  artifact ecodata <<grails>> {
