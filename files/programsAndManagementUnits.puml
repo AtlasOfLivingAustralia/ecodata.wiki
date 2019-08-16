@@ -1,0 +1,49 @@
+@startuml
+
+class Project {
+    String grantId
+    String externalId
+    String name
+    String description
+    Date startDate
+    Date endDate
+    JSON projectPlan
+    JSON blog
+}
+
+
+class Organisation {
+    String name
+    String description
+}
+
+
+class Program {
+    String name
+    List assets
+    List outcomes
+    List priorities
+}
+
+class ManagementUnit {
+    String name
+    String description
+    def blog
+    def reportingConfiguration
+}
+
+class Site {
+    String name
+    def extent
+}
+
+Program "*" o-- "1" Program : Parent program / \nsubprogram
+Project "*" -> "1" Program :Delivers outcomes for /\nis configured by
+Project "*" -> "0..1" ManagementUnit : Is located in the \n area of
+Project "*" --> "1" Organisation : Responsible for
+
+ManagementUnit "1" --> "1" Site : Area managed
+ManagementUnit "*..*" -> Program : Managment / delivery mechanism for
+ManagementUnit "0..*" --> "1" Organisation : Service provider
+
+@enduml
