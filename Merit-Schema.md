@@ -19,3 +19,6 @@ Entities exclusive to BioCollect are not illustrated here.
 | UserPermission | The UserPermission entity is the mechanism ecodata uses to implement an access control list (ACL) for other entities.  Most permissions relate to Projects but Program and Organisations also have separate permissions |
 | Record | Records are optionally generated from Activity and Output data.  They are the mechanism via which ALA occurance data is produced for import into the ALA BioCache.  |
 | AuditMessage | All changes to data in ecodata will result an an AuditMessage being created and stored. |
+
+*Management Units and Programs*
+![Management units and programs](http://www.plantuml.com/plantuml/png/5Ssn4S8m30NGdYbWWQYdIdeuAWOGjkBeiEMSz4tM1wfNlZd0Zj7gwQAMwiWol9utO8yhaVCn5SKsNYF4KpU8OKgzqQ5lfGMLux7UzADMbX5mhieagMS6qwfLWdRlnRd5OldEnaMQ69wcY6d_lxDO_la5)
