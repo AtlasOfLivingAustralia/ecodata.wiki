@@ -93,6 +93,13 @@ class AuditMessage {
     JSON entity
 }
 
+class ManagementUnit {
+    String name
+    String description
+    def blog
+    def reportingConfiguration
+}
+
 Organisation "*" -- "2" Project :service provider / grantee
 Project - Site
 Project "1" --> "*" Activity
@@ -103,13 +110,18 @@ Output -> OutputMetaData :described by
 Activity -> Site :undertaken at
 
 Program "*" o-- "1" Program :parentProgram
-Project "*" -> "1" Program
+Project "*" -> "1" Program : Is funded and governed by
+Project "*" -> "0..1" ManagementUnit : Is located in the area of \n/ delivered by service provided of
 Site "1" -* "*" POI
 
 Record -> Activity
 Record -> Project
 
 ActivityMetaData <- Activity :describedBy
+
+ManagementUnit "1" --> "1" Site : Area managed
+ManagementUnit "*..*" <- Program : Managment / delivery mechanism for
+ManagementUnit "0..*" --> "1" Organisation : Service provider
 
 note top of Record : Records are generated\nfrom Activity, Output\n and Project data\nfrom Darwin Core Markup\nin the OutputMetaData
 note top of UserPermission : Permissions are applied\nto Organisations, Programs \nand Projects.  \nAccess to other entities is\ncontrolled via their\nrelationship with a Project
