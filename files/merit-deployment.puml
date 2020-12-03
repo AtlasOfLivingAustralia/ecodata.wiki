@@ -1,0 +1,38 @@
+@startuml
+
+node "primary / transactional server" {
+    database "mongo primary" as mp
+
+    component nginx as np
+    component tomcat7 {
+        component merit
+        component ecodata as ep
+        component elasticsearch
+    }
+
+
+    ep --> mp : local access
+    np --> merit
+    merit --> np :ecodata requests \nrouted via nginx
+    np --> ep : non-reporting requests \nrouted locally
+    ep --> elasticsearch
+
+}
+
+
+node "secondary / reporting server" {
+    database "mongo replica" as ms
+
+    component nginx as ns
+    component ecodata as es
+
+    es --> ms
+    ns --> es
+    es --> elasticsearch
+}
+
+mp --> ms : one way replication
+np --> ns : reporting requests \nrouted to reporting server
+
+
+@enduml
