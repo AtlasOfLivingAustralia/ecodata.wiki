@@ -19,6 +19,14 @@ class Document {
     String contentType
 }
 
+class AuditMessage {
+    Date time
+    String entityId
+    String userId
+    String projectId
+    String eventType
+    JSON entity
+}
 
 class Project {
     String grantId
@@ -65,7 +73,7 @@ class Output {
 }
 class Record {
     String scientificName
-    String occuranceCount
+    String occurrenceCount
     Decimal decimalLatitude
     Decimal decimalLongitiude
     Date eventDate
@@ -84,15 +92,6 @@ class Program {
     JSON priorities
 }
 
-class AuditMessage {
-    Date time
-    String entityId
-    String userId
-    String projectId
-    String eventType
-    JSON entity
-}
-
 class ManagementUnit {
     String name
     String description
@@ -106,7 +105,7 @@ Project "1" --> "*" Activity
 Report "*" <- "1" Project
 Report "*" --o "1" Activity
 Activity "1" *-- "*" Output
-Output -> OutputMetaData :described by
+Output -> FormSection :described by
 Activity -> Site :undertaken at
 
 Program "*" o-- "1" Program :parentProgram
@@ -114,20 +113,22 @@ Project "*" -> "1" Program : Is funded and governed by
 Project "*" -> "0..1" ManagementUnit : Is located in the area of \n/ delivered by service provided of
 Site "1" -* "*" POI
 
+Organisation "*" -> "1" Report :reports using
 Record -> Activity
 Record -> Project
 
-ActivityMetaData <- Activity :describedBy
+ActivityForm <-left- Activity :describedBy
+ActivityForm o-> FormSection
 
 ManagementUnit "1" --> "1" Site : Area managed
-ManagementUnit "*..*" <- Program : Managment / delivery mechanism for
-ManagementUnit "0..*" --> "1" Organisation : Service provider
+ManagementUnit "*..*" <- Program : Management / \ndelivery mechanism for
+ManagementUnit "0..*" --> "0..2" Organisation : Service provider / \ndelivers services in
 
 note top of Record : Records are generated\nfrom Activity, Output\n and Project data\nfrom Darwin Core Markup\nin the OutputMetaData
 note top of UserPermission : Permissions are applied\nto Organisations, Programs \nand Projects.  \nAccess to other entities is\ncontrolled via their\nrelationship with a Project
 note top of Document : Documents have relationships\nwith most of the entities illustrated.\nThe relationships have been omitted for diagram clarity.
 note bottom of Program : MERIT only currently supports\none level of Program nesting\n(Program->Sub-program)
-note right of OutputMetaData : Describes the data types\nand layout of an Output
+note right of FormSection : Describes the data types\nand layout of an Output
 note bottom of AuditMessage : All changes to data will result\nin a new AuditMessage being\ncreated and stored
 
 'These relationships are for formatting reasons only
